@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИБП95 | Бесперебойное питание Грозный</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+    <canvas id="particles"></canvas>
+
+    <div class="pillar pillar-left"></div>
+    <div class="pillar pillar-right"></div>
+
+    <header class="hero" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-bg-logo">ИБП95</div>
+        <div class="hero-pulse-ring"></div>
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">ИБП95</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#why" class="nav-btn scroll-link"><span>Преимущества</span></a></li>
+                <li><a href="/about" class="nav-btn"><span>О нас</span></a></li>
+                <li><a href="#footer" class="nav-btn scroll-link"><span>Контакты</span></a></li>
+            </ul>
+        </nav>
+        <div class="hero-content">
+            <h1 class="glitch" data-text="ЭНЕРГИЯ БЕЗ ГРАНИЦ">ЭНЕРГИЯ БЕЗ ГРАНИЦ</h1>
+            <p class="hero-subtitle">Источники бесперебойного питания для дома, офиса и котельной. Чеченская Республика.</p>
+            <a href="#why" class="btn btn-primary scroll-link">
+                <span>УЗНАТЬ БОЛЬШЕ</span>
+                <span class="btn-icon">→</span>
+            </a>
+        </div>
+        <div class="scroll-hint visible" id="scrollHint">
+            <div class="mouse"><div class="wheel"></div></div>
+            <span class="scroll-text">ЛИСТАЙ ВНИЗ</span>
+        </div>
+    </header>
+
+    <section id="why" class="section">
+        <div class="container">
+            <h2 class="section-title">ЗАЧЕМ НУЖЕН ИБП?</h2>
+            <div class="cards-3">
+                <div class="card">
+                    <div class="card-icon-wrap"><span class="icon">🛡️</span></div>
+                    <h3>Защита котла</h3>
+                    <p>Перепады напряжения сжигают платы газовых котлов. ИБП сохранит тепло и сэкономит до 15 000 ₽ на ремонте.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon-wrap"><span class="icon">💻</span></div>
+                    <h3>Сохранность данных</h3>
+                    <p>При отключении света компьютер завершит работу без потери файлов, дипломов и рабочих проектов.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon-wrap"><span class="icon">💡</span></div>
+                    <h3>Автономность</h3>
+                    <p>Роутер и свет останутся с вами до 12 часов после отключения электричества. Связь есть всегда.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="home-about" class="section about-section">
+        <div class="about-bg-logo">ИБП95</div>
+        <div class="container">
+            <h2 class="section-title">ПОЧЕМУ ВЫБИРАЮТ НАС</h2>
+            {% for item in home_text %}
+            <div class="highlight-block">
+                <div class="block-number">0{{ loop.index }}</div>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+            </div>
+            {% endfor %}
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="/about" class="btn btn-primary">
+                    <span>УЗНАТЬ БОЛЬШЕ О НАС</span>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="footer">
+        <div class="footer-top">
+            <div class="container footer-grid">
+                <div>
+                    <h4>⚡ ИБП95</h4>
+                    <p>Надёжные источники бесперебойного питания с гарантией. Работаем по всей Чеченской Республике.</p>
+                </div>
+                <div>
+                    <h4>Контакты</h4>
+                    <p>📍 г. Грозный, ул. М.А. Висаитова, 78/5</p>
+                    <p>📞 <a href="tel:+79635995522">7 (963) 599-55-22</a></p>
+                    <p>✉️ <a href="mailto:ibp95@mail.ru">ibp95@mail.ru</a></p>
+                </div>
+                <div>
+                    <h4>Режим работы</h4>
+                    <p>Пн–Чт: 10:00 – 18:00</p>
+                    <p>Пт: ВЫХОДНОЙ</p>
+                    <p>Сб–Вс: 10:00 – 18:00</p>
+                </div>
+                <div>
+                    <h4>Связь</h4>
+                    <p>📱 <a href="https://t.me/ibp95" target="_blank">Telegram @ibp95</a></p>
+                    <p>💬 Онлайн-консультация</p>
+                    <p>🚚 Доставка по ЧР</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2026 ИБП95. Все права защищены. Сделано с душой в Чечне.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toTop">▲</div>
+    <div id="ticker">
+        <div class="ticker-track">
+            <span>⚡ ИБП95 — НАДЁЖНАЯ ЗАЩИТА ОТ ПЕРЕБОЕВ &nbsp;|&nbsp; 📞 7 (963) 599-55-22 &nbsp;|&nbsp; 📱 TELEGRAM: @ibp95 &nbsp;|&nbsp; 🛡️ ЗАЩИТИ ДОМ ОТ СКАЧКОВ НАПРЯЖЕНИЯ &nbsp;|&nbsp;</span>
+            <span>⚡ ИБП95 — НАДЁЖНАЯ ЗАЩИТА ОТ ПЕРЕБОЕВ &nbsp;|&nbsp; 📞 7 (963) 599-55-22 &nbsp;|&nbsp; 📱 TELEGRAM: @ibp95 &nbsp;|&nbsp; 🛡️ ЗАЩИТИ ДОМ ОТ СКАЧКОВ НАПРЯЖЕНИЯ &nbsp;|&nbsp;</span>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/smooth.js') }}"></script>
+</body>
+</html>

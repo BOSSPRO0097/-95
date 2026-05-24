@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О компании | ИБП95</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="about-page-body">
+
+    <canvas id="matrix"></canvas>
+    <canvas id="particles"></canvas>
+    <div class="pillar pillar-left"></div>
+    <div class="pillar pillar-right"></div>
+    <a href="/" class="close-btn">&times;</a>
+
+    <div class="about-slide-container">
+        <div class="about-slide-content">
+            <h1 class="glitch" data-text="КТО МЫ ТАКИЕ">КТО МЫ ТАКИЕ</h1>
+            <p class="intro-text">Мы не продаём железо. Мы даём уверенность, что свет будет всегда.</p>
+            {% for item in about_full %}
+            <div class="about-slide-block">
+                <h2>{{ item.title }}</h2>
+                <p>{{ item.text }}</p>
+                {% if item.img %}
+                <div class="about-img-wrapper">
+                    <img src="{{ url_for('static', filename=item.img) }}" alt="Фото ИБП95" class="about-full-img" loading="lazy" onerror="this.style.display='none'; this.parentElement.querySelector('.img-fallback').style.display='flex';">
+                    <div class="img-fallback" style="display:none;">📷 Фото ИБП95</div>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <a href="/" class="btn btn-primary">
+                <span>ВЕРНУТЬСЯ НА ГЛАВНУЮ</span>
+                <span class="btn-icon">←</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/smooth.js') }}"></script>
+</body>
+</html>
